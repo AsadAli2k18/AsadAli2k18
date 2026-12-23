@@ -6,8 +6,11 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 USER = "AsadAli2k18"
 G = json.loads((ROOT / "scripts/glyphs.json").read_text())
-INK, MUTED, PANEL, HOT, OFF = "#F5F4F0", "#A09F9A", "#1D1E21", "#FF6B2C", "#37383C"
-COLORS = ["#FF6B2C", "#6C5CE7", "#F0B93A", "#2BB5A0", "#C9C7C0"]
+INK, MUTED, PANEL, HOT, OFF, LINE = "#E8EAEE", "#9AA2B0", "#11141A", "#E07A48", "#2A303C", "#232934"
+COLORS = ["#E07A48", "#8478DE", "#CFA04A", "#3FA398", "#8A92A3"]
+CSS = (".act_b{animation:act_b 7s ease-in-out infinite}@keyframes act_b{0%,100%{transform:scaleY(1)}8%{transform:scaleY(.35)}20%{transform:scaleY(1.06)}26%{transform:scaleY(1)}}"
+       ".act_s{animation:act_s 6s ease-in-out infinite}@keyframes act_s{0%,30%{transform:translateX(0)}100%{transform:translateX(var(--d))}}"
+       "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
 SKIP = {"Jupyter Notebook"}  # stored outputs swamp the byte counts
 
 def width(s, size, w): return sum(G[str(w)].get(c, G[str(w)]["?"])[0] for c in s) * size / G["upm"]
@@ -33,7 +36,7 @@ def tile(total, days, tot, W, mobile=False):
     st = (x1 - x0) / len(weeks); last = None
     for i, (w, n) in enumerate(zip(weeks, sums)):
         h = max(4, hi * (n / top) ** .6) if n else 4
-        b += f'<rect x="{x0+i*st:.1f}" y="{base-h:.1f}" width="{st*.62:.1f}" height="{h:.1f}" rx="{min(2.5, st*.3):.1f}" fill="{HOT if n else OFF}"/>'
+        b += f'<rect x="{x0+i*st:.1f}" y="{base-h:.1f}" width="{st*.62:.1f}" height="{h:.1f}" rx="{min(2.5, st*.3):.1f}" fill="{HOT if n else OFF}"' + (f' class="act_b" style="transform-origin:0 {base}px;animation-delay:{i*.05:.2f}s"' if n else "") + "/>"
         m = w[0][0][5:7]
         if m != last and last is not None and i < len(weeks) - 1 and (mobile or int(m) % 2 == 1):
             b += text(dt.date(2000, int(m), 1).strftime("%b"), x0 + i * st, base + 20, 12, MUTED)
@@ -50,7 +53,10 @@ def tile(total, days, tot, W, mobile=False):
         b += f'<circle cx="{cx+4:.1f}" cy="{cy-4.5:.1f}" r="4" fill="{col}"/>' + text(n, cx + 15, cy, 14, INK)
         b += text(f"{p*100:.0f}%", cx + 15 + width(n, 14, 500) + 7, cy, 14, MUTED)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H+14}" width="{W}" height="{H+14}" role="img">'
-            f'<title>{total} contributions in the last year</title><rect width="{W}" height="{H}" rx="20" fill="{PANEL}"/>{b}</svg>')
+            f'<title>{total} contributions in the last year</title><style>{CSS}</style><clipPath id="act_c"><rect x="{P}" y="{y}" width="{full}" height="10" rx="3"/></clipPath>'
+            f'<linearGradient id="act_g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+            f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="17.5" fill="{PANEL}" stroke="{LINE}"/>{b}'
+            f'<g clip-path="url(#act_c)"><rect class="act_s" x="{P-140}" y="{y}" width="140" height="10" fill="url(#act_g)" style="--d:{full+140}px"/></g></svg>')
 
 def fetch():
     q = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions
