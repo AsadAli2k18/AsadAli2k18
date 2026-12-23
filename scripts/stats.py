@@ -6,8 +6,11 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 USER = "AsadAli2k18"
 G = json.loads((ROOT / "scripts/glyphs.json").read_text())
-INK, MUTED, PANEL, HOT, OFF, LINE = "#E8EAEE", "#9AA2B0", "#11141A", "#E07A48", "#2A303C", "#232934"
-COLORS = ["#E07A48", "#8478DE", "#CFA04A", "#3FA398", "#8A92A3"]
+# suffix: (INK, MUTED, PANEL, HOT, OFF, LINE), language colours
+THEMES = {
+    "": (("#E8EAEE", "#9AA2B0", "#11141A", "#E07A48", "#2A303C", "#232934"), ["#E07A48", "#8478DE", "#CFA04A", "#3FA398", "#8A92A3"]),
+    "-light": (("#1B1F27", "#59616F", "#F6F7F9", "#C2541F", "#D3D9E3", "#DCE0E7"), ["#D9652E", "#6A5DD3", "#C99A35", "#2F9488", "#8A94A6"]),
+}
 CSS = (".act_b{animation:act_b 7s ease-in-out infinite}@keyframes act_b{0%,100%{transform:scaleY(1)}8%{transform:scaleY(.35)}20%{transform:scaleY(1.06)}26%{transform:scaleY(1)}}"
        ".act_s{animation:act_s 6s ease-in-out infinite}@keyframes act_s{0%,30%{transform:translateX(0)}100%{transform:translateX(var(--d))}}"
        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
@@ -76,5 +79,7 @@ def fetch():
 
 if __name__ == "__main__":
     data = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else fetch()
-    for name, W, mob in (("activity.svg", 844, False), ("activity-mobile.svg", 380, True)):
-        (ROOT / "assets" / name).write_text(tile(data["total"], data["days"], data["languages"], W, mob))
+    for suffix, ((INK, MUTED, PANEL, HOT, OFF, LINE), COLORS) in THEMES.items():
+        for name, W, mob in (("activity", 844, False), ("activity-mobile", 380, True)):
+            svg = tile(data["total"], data["days"], data["languages"], W, mob)
+            (ROOT / "assets" / f"{name}{suffix}.svg").write_text(svg)
