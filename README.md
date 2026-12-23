@@ -51,10 +51,10 @@
 ### Featured projects
 
 <p>
-  <a href="https://distromanager.greylineaccountants.co.uk"><img src="assets/project-distro.png" width="338" alt="Distro Manager: distribution and POS platform for orders, invoices, stock, recoveries and field visits. PHP, MySQL, Preact."></a>
-  <a href="https://github.com/AsadAli2k18/Poultry-Manager"><img src="assets/project-poultry.png" width="338" alt="Poultry Manager: offline Urdu and English desktop software for poultry shops. Electron, SQLite, JavaScript."></a>
-  <a href="https://github.com/AsadAli2k18/Sanwal-Manager"><img src="assets/project-goldsmith.png" width="338" alt="Goldsmith Management System: desktop software for gold jewellery shops, with automatic updates."></a>
-  <a href="https://www.tranxity.com/"><img src="assets/project-tranxity.png" width="338" alt="Tranxity: website for a digital services and outsourcing company."></a>
+  <a href="https://distromanager.greylineaccountants.co.uk"><img src="assets/project-distro.png" width="410" alt="Distro Manager: distribution and POS platform for orders, invoices, stock, recoveries and field visits. PHP, MySQL, Preact."></a>
+  <a href="https://github.com/AsadAli2k18/Poultry-Manager"><img src="assets/project-poultry.png" width="410" alt="Poultry Manager: offline Urdu and English desktop software for poultry shops. Electron, SQLite, JavaScript."></a>
+  <a href="https://github.com/AsadAli2k18/Sanwal-Manager"><img src="assets/project-goldsmith.png" width="410" alt="Goldsmith Management System: desktop software for gold jewellery shops, with automatic updates."></a>
+  <a href="https://www.tranxity.com/"><img src="assets/project-tranxity.png" width="410" alt="Tranxity: website for a digital services and outsourcing company."></a>
 </p>
 
 More client work: [Swiss Traveler](https://swisstraveler.ch/), [Greyline Accountants](https://greylineaccountants.co.uk/), [House of Living Heritage](https://houseoflivingheritage.com/) and [GLAM MODA](https://www.glam-moda.com/).
